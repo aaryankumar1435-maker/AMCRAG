@@ -5,7 +5,7 @@ Provides:
 - BM25SparseEngine: Sparse lexical inverted-index search (rank-bm25 Okapi)
 - ReciprocalRankFusion: Multi-channel rank fusion algorithm (RRF)
 - HybridTextRetriever: Combined dense + sparse text retrieval pipeline
-- MultimodalFusionBridge: Integration bridge connecting text retrieval with ColPali visual candidates
+- MultimodalFusionBridge: Integration bridge connecting text retrieval with visual candidates
 """
 
 from app.retrieval.fusion_engine import ReciprocalRankFusion

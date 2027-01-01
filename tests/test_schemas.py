@@ -6,6 +6,9 @@ Organized clearly by subsystem responsibility:
 """
 
 import json
+
+import pytest
+
 from schemas import (
     ChunkMetadata,
     DocumentChunk,
@@ -264,3 +267,74 @@ def test_retrieval_candidate_aliases():
     assert om_res.candidate_type == "text_chunk"
     assert om_res.retrieval_score == 0.032
     assert RetrievalCandidate is RetrievalResult
+
+
+class TestVisualCandidateSchema:
+    """Candidates for a page image must fit the shared schemas."""
+
+    def test_visual_page_candidate_valid(self):
+        candidate = ScoredCandidate(
+            chunk_id="doc_abc_page_0003",
+            score=0.921,
+            rank=1,
+            modality="visual_page",
+            document_id="doc_abc",
+            page_number=3,
+            text="",
+            source_filename="paper.pdf",
+            page_start=3,
+            page_end=3,
+            metadata={
+                "image_path": "data/page_images/paper/paper_page_0003.png",
+                "visual_score": 0.921,
+            },
+        )
+        assert candidate.modality == "visual_page"
+        assert candidate.chunk_id == "doc_abc_page_0003"
+        assert candidate.score == pytest.approx(0.921)
+        assert candidate.rank == 1
+        assert candidate.metadata["visual_score"] == pytest.approx(0.921)
+
+    def test_visual_candidate_empty_text_allowed(self):
+        """Visual candidates legitimately have no text content."""
+        candidate = ScoredCandidate(
+            chunk_id="page_001",
+            score=0.75,
+            rank=2,
+            modality="visual_page",
+            document_id="doc_x",
+            page_number=1,
+            text="",
+            source_filename="report.pdf",
+        )
+        assert candidate.text == ""
+
+    def test_candidate_to_retrieval_result_compatible(self):
+        """ScoredCandidate fields must be expressible as RetrievalResult."""
+        rr = RetrievalResult(
+            chunk_id="doc_abc_page_0003",
+            document_id="doc_abc",
+            page_number=3,
+            text="",
+            modality="visual_page",
+            source_filename="paper.pdf",
+            fused_score=0.921,
+            metadata={"image_path": "data/page_images/paper/paper_page_0003.png"},
+        )
+        assert rr.candidate_type == "visual_page"
+        assert rr.retrieval_score == pytest.approx(0.921)
+
+    def test_retrieval_result_get_evaluable_content_fallback(self):
+        """For visual pages with no text, get_evaluable_content uses metadata caption."""
+        rr = RetrievalResult(
+            chunk_id="page_007",
+            document_id="doc_001",
+            page_number=7,
+            text="",
+            modality="visual_page",
+            source_filename="report.pdf",
+            fused_score=0.8,
+            metadata={"caption": "Figure 3: accuracy comparison"},
+        )
+        content = rr.get_evaluable_content()
+        assert "Figure 3" in content or "report.pdf" in content

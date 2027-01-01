@@ -37,7 +37,7 @@ from app.schemas.document import (
 class ScoredCandidate(BaseModel):
     """
     Intermediate scored candidate passage from a single retrieval channel
-    (Dense BGE vector search, Sparse BM25 lexical search, or ColPali visual retrieval).
+    (Dense BGE vector search, Sparse BM25 lexical search, or visual retrieval).
     Owner: Person 2 (Om Khapekar)
     """
     chunk_id: str = Field(..., description="Unique chunk or page identifier")
@@ -88,7 +88,7 @@ class RetrievalResult(BaseModel):
     document_id: str = Field(..., description="Parent document identifier")
     page_number: int = Field(..., description="Primary 1-indexed page number")
     text: str = Field(default="", description="Passage text content")
-    modality: str = Field(default="text", description="'text' from this engine, or 'visual_page' from ColPali")
+    modality: str = Field(default="text", description="'text' from this engine, or 'visual_page' for a page image")
     source_filename: Optional[str] = Field(default="", description="Source filename for citations")
     page_start: Optional[int] = Field(default=1, description="Starting page span (1-indexed)")
     page_end: Optional[int] = Field(default=1, description="Ending page span (1-indexed)")

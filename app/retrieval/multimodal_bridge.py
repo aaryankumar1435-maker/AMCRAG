@@ -1,6 +1,6 @@
 """
 Pluggability Demonstration: How the Text Retrieval merges seamlessly
-with Teammate's ColPali Visual Page Retrieval before reaching the BGE Reranker.
+with visual page results before reaching the BGE Reranker.
 """
 from typing import List
 from schemas import RetrievalResult
@@ -10,7 +10,7 @@ class MultimodalFusionBridge:
     """
     Demonstrates how downstream integrates:
     - Om's Hybrid Text Retrieval Results (bge + bm25)
-    - Teammate's ColPali Visual Retrieval Results
+    - Visual page results
     """
     @staticmethod
     def merge_text_and_visual(

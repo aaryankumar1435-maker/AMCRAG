@@ -1,4 +1,4 @@
-"""Renders PDF pages into high-resolution image files for downstream ColPali visual indexing."""
+"""Renders PDF pages into high-resolution image files, shown as the source of an answer."""
 
 import logging
 from pathlib import Path
@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 
 class PageRenderer:
-    """Renders PDF pages as raster image files (PNG) for visual embedding models."""
+    """Renders PDF pages as raster image files (PNG)."""
 
     def __init__(self, settings: Optional[Settings] = None, dpi: Optional[int] = None):
         self.settings = settings or default_settings

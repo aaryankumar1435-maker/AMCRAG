@@ -49,7 +49,7 @@ def main():
         "--dpi",
         type=int,
         default=150,
-        help="Rendering resolution DPI for ColPali page images (default: 150)",
+        help="Rendering resolution DPI for page images (default: 150)",
     )
     parser.add_argument(
         "--force",

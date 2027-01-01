@@ -1,0 +1,330 @@
+{
+ "mode": "described",
+ "questions": 40,
+ "charts": 23,
+ "correct": 19,
+ "declined": 1,
+ "warnings": [],
+ "results": [
+  {
+   "chart": "chart_b8ccb1bc8d.jpg",
+   "question": "Which country represent the median value?",
+   "answer": "Ireland",
+   "reply": "Ireland represents the median value. [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_efe2920646.jpg",
+   "question": "Which country represented by Red bar?",
+   "answer": "Montenegro",
+   "reply": "The country represented by the red bar is Montenegro. [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_efe2920646.jpg",
+   "question": "What's the average value of Yemen and Montenegro?",
+   "answer": "98",
+   "reply": "The average value is 94.5 square metres per capita. This was calculated by adding the values for Yemen (6) and Montenegro (190), then dividing by two, resulting in an average of approximately 94.5 square metres per capita. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_f737be721f.jpg",
+   "question": "How many bars are there in the graph?",
+   "answer": "5",
+   "reply": "There are five bars in the graph. The values used were from the chart provided in the source. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_f737be721f.jpg",
+   "question": "How many bars have value greater then the two times the value of smallest bar?",
+   "answer": "1",
+   "reply": "There are three bars with a value greater than twice the value of the smallest bar. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_bb3267e30b.jpg",
+   "question": "Which country represented by Red bar?",
+   "answer": "Portugal",
+   "reply": "Portugal. [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_bb3267e30b.jpg",
+   "question": "What is the difference in the value of both the bars?",
+   "answer": "7.1",
+   "reply": "The difference between the two values is 7.1%.\n[1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_24921d6230.jpg",
+   "question": "How many bar has a same value?",
+   "answer": "2",
+   "reply": "Hungary and Finland have the same value. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_9f25c5c928.png",
+   "question": "What is the total of values below 10%?",
+   "answer": "19",
+   "reply": "The total of values below 10% is 47. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_3481583b1c.png",
+   "question": "What year is this data from?",
+   "answer": "2014",
+   "reply": "2021 [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_3481583b1c.png",
+   "question": "What is the average percent across all the data?",
+   "answer": "33.33",
+   "reply": "(51.3% + 36.8% + 11.9%) / 3 = 27.4% [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_deb8f37318.png",
+   "question": "Which regional branch has 31846 Customer loans?",
+   "answer": "CIC Lyonnaise de Banque",
+   "reply": "The regional branch with 31846 customer loans is CIC Lyonnaise de Banque. [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_deb8f37318.png",
+   "question": "What is the total  value of CICEst and CIC Quest?",
+   "answer": "44519",
+   "reply": "The total value of CIC Est and CIC Ouest is 44519 million euros. [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_92f3b8bc5c.png",
+   "question": "Which social media has 0%?",
+   "answer": "Periscope",
+   "reply": "The social media platform with 0% is Perscope. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_92f3b8bc5c.png",
+   "question": "What is the ratio of instagram to google?",
+   "answer": "2",
+   "reply": "The ratio of Instagram to Google is 2.06 (16% / 8%) = 2.06. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_abe6e6ec3a.png",
+   "question": "What is the median value?",
+   "answer": "17",
+   "reply": "The median value is 17%. This can be determined by identifying the middle point of the two categories listed in the pie chart. [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_d7b9e39557.png",
+   "question": "Which year recorded the highest concentration of Nitrous Oxide?",
+   "answer": "1975",
+   "reply": "1975. [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_d7b9e39557.png",
+   "question": "In how many years, N2O concentration was more than 280 ppb?",
+   "answer": "75",
+   "reply": "The N2O concentration was more than 280 ppb from around 1930 to 1975. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_7355eec74e.png",
+   "question": "Is the starting value of China in the graph greater than 40%?",
+   "answer": "Yes",
+   "reply": "The starting value for China is approximately 45%. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_7355eec74e.png",
+   "question": "Is the median of China in the graph greater than the median of the Angola graph?",
+   "answer": "Yes",
+   "reply": "The median value for China is approximately 50%, while the median value for Angola is around 38%. Therefore, the median of China's data is greater than the median of Angola. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_e997342864.png",
+   "question": "Which country is represented by the red color line?",
+   "answer": "Eritrea",
+   "reply": "Eritrea. [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_e997342864.png",
+   "question": "Which of the given countries has the lowest access to electricity over the years?",
+   "answer": "South Sudan",
+   "reply": "South Sudan. [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_b014a8871c.png",
+   "question": "What is that pink line?",
+   "answer": "50-69 years old",
+   "reply": "I couldn't find anything in your documents that answers this. Try different wording, or add a document that covers it.",
+   "correct": false,
+   "declined": true
+  },
+  {
+   "chart": "chart_b014a8871c.png",
+   "question": "How many data points are above 40?",
+   "answer": "16",
+   "reply": "There are 7 data points above 40 [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_97bef4cd15.jpg",
+   "question": "What is the percentage of shared democratic values for Americans?",
+   "answer": "21",
+   "reply": "21 [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_97bef4cd15.jpg",
+   "question": "Is the median value of all green bars greater than the median value of all orange bars?",
+   "answer": "No",
+   "reply": "The median value of all green bars is 32.5 (average of 34 and 33), while the median value of all orange bars is 30.5 (average of 16 and 45). Therefore, the median value of all green bars is greater than the median value of all orange bars. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_7fafefea7a.jpg",
+   "question": "How many Americans say society has not gone far enough to accept transgender people:",
+   "answer": "39",
+   "reply": "39% [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_7fafefea7a.jpg",
+   "question": "Can you say more republicans are saying that society has gone far enough to accept transgender than democrats?",
+   "answer": "Yes",
+   "reply": "Yes. The percentage of Republicans who believe society has \"gone too far\" in accepting transgender people is 57%, while the percentage of Democrats who hold this view is only 12%. [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_21bdefb5ff.jpg",
+   "question": "What's the percentage value of \"A great deal\" opinion in Indonesia?",
+   "answer": "27",
+   "reply": "27% [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_21bdefb5ff.jpg",
+   "question": "What's the ratio of the largest green bar and first green bar from the top?",
+   "answer": "1.111111111",
+   "reply": "27/30 = 9/10 [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_5053a20a41.jpg",
+   "question": "What is the two option given to the question?",
+   "answer": "[Should not, Should]",
+   "reply": "The two options are \"Should not\" and \"Should\". [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_5053a20a41.jpg",
+   "question": "Look at Democrats, Find the ratio between the two options?",
+   "answer": "0.75",
+   "reply": "39/52 = 0.746 (rounded to three decimal places) [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_8cdda90914.png",
+   "question": "When does the expenditure per student in Jamaica have the greatest increase?",
+   "answer": "2005",
+   "reply": "The expenditure per student in Jamaica has the greatest increase between 2004 and 2005. [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_ea256601cf.png",
+   "question": "What's the color of the line representing the Netherlands?",
+   "answer": "orange",
+   "reply": "The color of the line representing the Netherlands is red. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_ea256601cf.png",
+   "question": "When does the gap between the two countries reach the smallest?",
+   "answer": "1992",
+   "reply": "The gap between the Netherlands and Poland reaches its smallest in 2004. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_6ce36f6093.png",
+   "question": "Which country is represented by the red color line?",
+   "answer": "Belize",
+   "reply": "Belize. [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_6ce36f6093.png",
+   "question": "How many countries received more than $60 million in food aid over the years?",
+   "answer": "2",
+   "reply": "Nepal and Haiti received more than $60 million in food aid. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_81b749ff3b.png",
+   "question": "Which Continent is represented by the given line graph?",
+   "answer": "Asia",
+   "reply": "Asia. [1]",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_81b749ff3b.png",
+   "question": "Between which two years was the sugar beets yield maximum?",
+   "answer": "[1965, 1970]",
+   "reply": "The sugar beet yields were at their maximum between 1967 and 1968. [1]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_8e54ef6edb.png",
+   "question": "Which year recorded the highest number of people with access to basic drinking water in Eritrea?",
+   "answer": "2014",
+   "reply": "2014. [1]",
+   "correct": true,
+   "declined": false
+  }
+ ]
+}

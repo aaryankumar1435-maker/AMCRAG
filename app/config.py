@@ -1,6 +1,8 @@
 """Configuration management for Document Processing & Knowledge Base module."""
 
 from pathlib import Path
+from typing import Literal
+
 from pydantic import Field
 from pydantic_settings import BaseSettings
 
@@ -28,52 +30,14 @@ class Settings(BaseSettings):
         ge=0,
     )
 
-    # ColPali Rendering parameters
+    # Page images
     render_dpi: int = Field(
         default=150,
-        description="DPI resolution for rendering PDF pages to images for ColPali",
+        description="DPI resolution for rendering PDF pages to images",
         ge=72,
         le=600,
     )
     image_format: str = Field(default="png", description="Format of rendered images")
-
-    # -----------------------------------------------------------------------
-    # ColPali Visual Retrieval Settings
-    # -----------------------------------------------------------------------
-    colpali_enabled: bool = Field(
-        default=True,
-        description="Enable ColPali visual page retrieval. Set False to skip on CPU-only machines.",
-    )
-    colpali_model_name: str = Field(
-        default="vidore/colpali-v1.2",
-        description="HuggingFace model ID for the ColPali vision-language model.",
-    )
-    colpali_collection_name: str = Field(
-        default="colpali_pages",
-        description="Qdrant collection name for multi-vector ColPali page embeddings.",
-    )
-    colpali_top_k: int = Field(
-        default=5,
-        description="Number of visually relevant pages to retrieve per query.",
-        gt=0,
-    )
-    colpali_batch_size: int = Field(
-        default=4,
-        description="Number of page images embedded per GPU forward pass (controls VRAM usage).",
-        gt=0,
-    )
-    colpali_device: str = Field(
-        default="auto",
-        description="Inference device: 'cuda', 'cpu', or 'auto' (selects cuda if available).",
-    )
-    colpali_reranker_strategy: str = Field(
-        default="visual_only",
-        description="Reranking strategy: 'visual_only' or 'full_blend'.",
-    )
-    qdrant_url: str = Field(
-        default="http://localhost:6333",
-        description="URL of the running Qdrant server.",
-    )
 
     # Scanned PDF detection heuristics
     ocr_min_chars_per_page: int = Field(
@@ -91,8 +55,61 @@ class Settings(BaseSettings):
         description="Whether to attempt Docling extraction first before falling back to PyMuPDF",
     )
 
+    # -----------------------------------------------------------------------
+    # Web app (upload documents and ask questions)
+    # -----------------------------------------------------------------------
+    library_dir: Path = Field(
+        default=Path("data/library"),
+        description="Everything the web app stores: uploads, page images, chunks, and search index.",
+    )
+    max_upload_mb: int = Field(default=50, description="Largest file the web app accepts, in MB.", gt=0)
+    dense_model_name: str = Field(
+        default="BAAI/bge-base-en-v1.5",
+        description="Sentence-transformers model used for semantic search.",
+    )
+    llm_url: str = Field(
+        default="http://127.0.0.1:11434",
+        description="Ollama server that writes the answers (local, or https://ollama.com).",
+    )
+    llm_model: str = Field(default="llama3.2:latest", description="Ollama model that writes the answers.")
+    llm_api_key: str = Field(default="", description="Only needed for Ollama Cloud.", repr=False)
+    read_images: bool = Field(
+        default=True,
+        description="Read scanned pages and figures in uploads, so they can be searched.",
+    )
+    vision_model: str = Field(
+        default="qwen2.5vl:3b",
+        description="Ollama vision model that describes figures. Empty to only read the words in them.",
+    )
+    vision_url: str = Field(default="", description="Ollama server for the vision model, if not llm_url.")
+    vision_max_images: int = Field(
+        default=40,
+        description="Most images described per document. The words are still read in the rest.",
+        ge=0,
+    )
+    reranker_model: str = Field(
+        default="",
+        description="Cross-encoder that reorders search results: a Hugging Face name or a folder. Empty to skip it.",
+    )
+    crag_evaluator: Literal["heuristic", "t5"] = Field(
+        default="heuristic",
+        description="How CRAG scores evidence: 'heuristic' (word overlap and similarity) or 't5' (slower).",
+    )
+    crag_t5_model: str = Field(
+        default="Mindie/CRAG-Evaluator",
+        description="T5 checkpoint for CRAG: a Hugging Face name or a folder.",
+    )
+    answer_max_sources: int = Field(
+        default=6,
+        description="Maximum number of passages given to the answer model.",
+        gt=0,
+    )
+
     model_config = {
         "env_prefix": "AMCRAG_",
+        "env_file": ".env",
+        "env_file_encoding": "utf-8",
+        "extra": "ignore",
         "arbitrary_types_allowed": True,
     }
 
@@ -114,9 +131,9 @@ class Settings(BaseSettings):
         p.mkdir(parents=True, exist_ok=True)
         return p
 
-    def get_colpali_index_path(self) -> Path:
-        """Resolve and ensure ColPali local index cache directory exists."""
-        p = self.base_dir / "data" / "colpali_index"
+    def get_library_path(self) -> Path:
+        """Resolve and ensure the web app's storage directory exists."""
+        p = self.library_dir if self.library_dir.is_absolute() else self.base_dir / self.library_dir
         p.mkdir(parents=True, exist_ok=True)
         return p
 

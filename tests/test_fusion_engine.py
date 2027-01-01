@@ -75,3 +75,27 @@ def test_rrf_multi_channel():
     assert results[0].chunk_id == "c1"
     expected = (1.0 / 61.0) + (1.0 / 61.0) + (1.5 / 61.0)
     assert abs(results[0].fused_score - expected) < 1e-6
+
+
+def test_weighted_rrf_hand_computed_example():
+    """RRF matches the formula worked out by hand: sum(w / (k + rank))."""
+    def ranked(*chunk_ids):
+        return [
+            RetrievalResult(chunk_id=c, document_id="doc_001", page_number=1, text="Sample text", fused_score=0.5)
+            for c in chunk_ids
+        ]
+
+    fusion = ReciprocalRankFusion(k=60, weight_dense=1.0, weight_sparse=1.0)
+    results = fusion.fuse(
+        dense_candidates=ranked("cand_A", "cand_B", "cand_C"), sparse_candidates=ranked("cand_B", "cand_A"), top_k=5
+    )
+
+    scores = {r.chunk_id: r.fused_score for r in results}
+    assert abs(scores["cand_A"] - (1 / 61 + 1 / 62)) < 1e-6
+    assert abs(scores["cand_C"] - 1 / 63) < 1e-6
+
+
+def test_index_document_chunks_empty_returns_zero():
+    from app.services.retrieval_bridge import index_document_chunks
+
+    assert index_document_chunks([]) == 0

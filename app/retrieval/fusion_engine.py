@@ -1,9 +1,9 @@
 """
 Reciprocal Rank Fusion (RRF) Implementation.
-Combines Dense Semantic, Sparse Lexical, and Optional Visual (ColPali) candidates
+Combines Dense Semantic, Sparse Lexical, and Optional Visual candidates
 cleanly without score calibration issues.
 Owner: Om Khapekar (Person 2 - Dense/Sparse Text Retrieval & Fusion)
-Shared Interface for Person 3 (ColPali Visual Retrieval)
+Also accepts visual candidates, which no part of the project produces at present
 """
 from typing import List, Dict, Any, Optional
 from schemas import ScoredCandidate, RetrievalResult
@@ -22,7 +22,7 @@ class ReciprocalRankFusion:
            Empirical standard across IR literature (Cormack et al.) is k = 60.
         weight_dense: Modality weight multiplier for dense candidates.
         weight_sparse: Modality weight multiplier for BM25 candidates.
-        weight_visual: Modality weight multiplier for ColPali visual candidates.
+        weight_visual: Modality weight multiplier for visual candidates.
         """
         self.k = k
         self.weight_dense = weight_dense
@@ -43,7 +43,7 @@ class ReciprocalRankFusion:
         Supports:
         - Dense text candidates (BGE + Qdrant)
         - Sparse text candidates (BM25)
-        - Visual page candidates (Person 3's ColPali)
+        - Visual page candidates
         """
         dense_candidates = dense_candidates or []
         sparse_candidates = sparse_candidates or []
@@ -59,9 +59,10 @@ class ReciprocalRankFusion:
             return default
 
         # 1. Process Dense Candidates
-        for cand in dense_candidates:
+        for idx, cand in enumerate(dense_candidates, start=1):
             cid = _get_val(cand, "chunk_id", str(_get_val(cand, "candidate_id", "")))
-            rank = _get_val(cand, "rank", 1)
+            cand_rank = _get_val(cand, "rank", None)
+            rank = cand_rank if (cand_rank is not None and cand_rank > 0) else idx
             score = _get_val(cand, "score", 0.0)
             rrf_contrib = self.weight_dense / (self.k + rank)
 
@@ -83,9 +84,10 @@ class ReciprocalRankFusion:
             }
 
         # 2. Process Sparse (BM25) Candidates
-        for cand in sparse_candidates:
+        for idx, cand in enumerate(sparse_candidates, start=1):
             cid = _get_val(cand, "chunk_id", str(_get_val(cand, "candidate_id", "")))
-            rank = _get_val(cand, "rank", 1)
+            cand_rank = _get_val(cand, "rank", None)
+            rank = cand_rank if (cand_rank is not None and cand_rank > 0) else idx
             score = _get_val(cand, "score", 0.0)
             rrf_contrib = self.weight_sparse / (self.k + rank)
 
@@ -111,10 +113,11 @@ class ReciprocalRankFusion:
                     "metadata": dict(_get_val(cand, "metadata", {}))
                 }
 
-        # 3. Process Visual (ColPali) Candidates (Person 3 Integration Extension Point)
-        for cand in visual_candidates:
+        # 3. Process Visual Candidates (extension point)
+        for idx, cand in enumerate(visual_candidates, start=1):
             cid = _get_val(cand, "chunk_id", str(_get_val(cand, "candidate_id", "")))
-            rank = _get_val(cand, "rank", 1)
+            cand_rank = _get_val(cand, "rank", None)
+            rank = cand_rank if (cand_rank is not None and cand_rank > 0) else idx
             score = _get_val(cand, "score", _get_val(cand, "fused_score", 0.0))
             rrf_contrib = self.weight_visual / (self.k + rank)
 
@@ -161,7 +164,7 @@ class ReciprocalRankFusion:
     ) -> List[RetrievalResult]:
         """
         Generic multi-list RRF merger accepting arbitrary named retrieval channels:
-        rankings: e.g. {"dense": [...], "sparse": [...], "colpali": [...]}
+        rankings: e.g. {"dense": [...], "sparse": [...], "visual": [...]}
         """
         weights = weights or {}
         fused_map: Dict[str, Dict[str, Any]] = {}

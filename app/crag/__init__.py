@@ -12,12 +12,14 @@ from app.crag.correction import CorrectionConfig, QueryReformulator
 from app.crag.decisions import CRAGDecisionEngine, DecisionConfig
 from app.crag.evaluator import (
     BaseCRAGEvaluator,
+    CrossEncoderCRAGEvaluator,
     HeuristicCRAGEvaluator,
     T5CRAGEvaluator,
 )
 
 __all__ = [
     "BaseCRAGEvaluator",
+    "CrossEncoderCRAGEvaluator",
     "HeuristicCRAGEvaluator",
     "T5CRAGEvaluator",
     "CRAGDecisionEngine",

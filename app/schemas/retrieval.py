@@ -23,7 +23,7 @@ class RetrievalCandidate(BaseModel):
         default=None, description="Managed visual page URI or artifact reference"
     )
     retrieval_method: str = Field(
-        ..., description="Method that retrieved this candidate (dense, bm25, colpali, rrf)"
+        ..., description="Method that retrieved this candidate (dense, bm25, visual, rrf)"
     )
     retrieval_rank: int = Field(default=1, description="Rank position in the candidate list")
     retrieval_score: float | None = Field(

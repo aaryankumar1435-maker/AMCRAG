@@ -235,3 +235,50 @@ class TestT5CRAGEvaluator:
         assert evals[0].candidate_id == "cand_chunk_001"
         assert evals[0].relevance_score > 0.0
 
+
+class FakeT5:
+    """Stands in for the T5 checkpoint and returns fixed raw scores."""
+
+    def __init__(self, raw_scores):
+        import types
+        self.raw_scores = raw_scores
+        self.config = types.SimpleNamespace(problem_type="regression", num_labels=1)
+
+    def __call__(self, **_):
+        import types
+        import torch
+        return types.SimpleNamespace(logits=torch.tensor([[s] for s in self.raw_scores]))
+
+
+def t5_with(raw_scores):
+    import torch
+    from app.crag.evaluator import T5CRAGEvaluator
+
+    class Inputs(dict):
+        def to(self, _):
+            return self
+
+    evaluator = T5CRAGEvaluator(device="cpu", fallback_on_error=False)
+    evaluator.model = FakeT5(raw_scores)
+    evaluator.tokenizer = lambda texts, **_: Inputs(input_ids=torch.zeros(len(texts), 1))
+    evaluator._is_loaded = True
+    return evaluator
+
+
+def test_t5_finds_nothing_relevant_when_every_passage_is_irrelevant(sample_text_candidate):
+    """The best of several irrelevant passages is still irrelevant."""
+    candidates = [sample_text_candidate.model_copy(update={"candidate_id": f"c{i}"}) for i in range(3)]
+
+    result = CRAGController(evaluator=t5_with([-0.95, -0.98, -1.01])).process_candidates("question", candidates, 2)
+
+    assert result.decision.label == "INCORRECT"
+    assert result.insufficient_evidence is True
+
+
+def test_t5_keeps_only_the_relevant_passage(sample_text_candidate):
+    candidates = [sample_text_candidate.model_copy(update={"candidate_id": f"c{i}"}) for i in range(3)]
+
+    result = CRAGController(evaluator=t5_with([-0.95, 0.97, -0.9])).process_candidates("question", candidates)
+
+    assert result.decision.label == "CORRECT"
+    assert [c.candidate_id for c in result.accepted_candidates] == ["c1"]

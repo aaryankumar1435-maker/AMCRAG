@@ -3,7 +3,7 @@
 import json
 import logging
 from pathlib import Path
-from typing import List, Optional
+from typing import Callable, List, Optional
 
 from app.chunking.text_chunker import TextChunker
 from app.config import Settings, default_settings
@@ -12,13 +12,14 @@ from app.extractors.fallback_extractor import FallbackExtractor
 from app.schemas.chunk import ProcessedDocumentOutput
 from app.schemas.document import DocumentMetadata
 from app.services.duplicate_detector import DuplicateDetector
+from app.services.image_reader import ImageReader
 from app.services.page_renderer import PageRenderer
 
 logger = logging.getLogger(__name__)
 
 
 class DocumentProcessingPipeline:
-    """End-to-end pipeline for PDF ingestion, extraction, chunking, and ColPali rendering."""
+    """End-to-end pipeline for PDF ingestion, extraction, chunking, and page rendering."""
 
     def __init__(
         self,
@@ -27,17 +28,20 @@ class DocumentProcessingPipeline:
         chunker: Optional[TextChunker] = None,
         renderer: Optional[PageRenderer] = None,
         duplicate_detector: Optional[DuplicateDetector] = None,
+        image_reader: Optional[ImageReader] = None,
     ):
         self.settings = settings or default_settings
         self.extractor = extractor or FallbackExtractor(self.settings)
         self.chunker = chunker or TextChunker(settings=self.settings)
         self.renderer = renderer or PageRenderer(settings=self.settings)
         self.duplicate_detector = duplicate_detector or DuplicateDetector(self.settings)
+        self.image_reader = image_reader  # Optional: without it, images are not read
 
     def process_file(
         self,
         pdf_path: Path,
         force_reprocess: bool = False,
+        on_progress: Optional[Callable[[str], None]] = None,
     ) -> ProcessedDocumentOutput:
         """Process a single PDF through extraction, chunking, and rendering."""
         pdf_path = Path(pdf_path)
@@ -86,7 +90,7 @@ class DocumentProcessingPipeline:
             )
             return failed_output
 
-        # 3. Render pages as images for ColPali
+        # 3. Render pages as images
         try:
             rendered_pages = self.renderer.render_document(
                 pdf_path=pdf_path,
@@ -97,12 +101,29 @@ class DocumentProcessingPipeline:
             rendered_pages = []
             extraction_result.warnings.append(f"Page rendering warning: {e}")
 
-        # 4. Chunk document text preserving section heading and page metadata
-        chunks = self.chunker.chunk_document(extraction_result)
+        # 4. Read scanned pages and figures. Failing here must not lose the rest of the document.
+        figure_chunks = []
+        if self.image_reader is not None:
+            try:
+                images = self.image_reader.read(pdf_path, extraction_result, on_progress)
+                figure_chunks = images.chunks
+                extraction_result.warnings.extend(images.warnings)
+            except Exception:
+                logger.exception("Reading images failed for %s", pdf_path.name)
+                extraction_result.warnings.append("The images in this document couldn't be read.")
 
-        # 5. Determine overall processing status
+        # 5. Chunk document text preserving section heading and page metadata
+        chunks = self.chunker.chunk_document(extraction_result)
+        recognized = {p.page_number for p in extraction_result.pages if p.from_image}
+        for chunk in chunks:
+            if chunk.page_number in recognized:
+                chunk.metadata.from_image = True
+        chunks = sorted(chunks + figure_chunks, key=lambda c: c.page_number)
+
+        # 6. Determine overall processing status
         status = "success"
-        if extraction_result.is_scanned or extraction_result.ocr_needed:
+        unread_scan = extraction_result.is_scanned and self.image_reader is None
+        if unread_scan or extraction_result.ocr_needed:
             status = "warning_ocr_needed"
 
         output = ProcessedDocumentOutput(
@@ -121,10 +142,10 @@ class DocumentProcessingPipeline:
             error_message=extraction_result.error_message,
         )
 
-        # 6. Save structured output JSON
+        # 7. Save structured output JSON
         self._save_output(output)
 
-        # 7. Register in duplicate detector ledger
+        # 8. Register in duplicate detector ledger
         self.duplicate_detector.register_processed(
             document_id=output.document_id,
             document_name=output.document_name,

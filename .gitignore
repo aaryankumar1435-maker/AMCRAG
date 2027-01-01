@@ -49,12 +49,18 @@ data/page_images/*
 !data/page_images/.gitkeep
 data/indexes/
 data/cache/
+data/library/
+data/evaluation_library*/
 
 # Storage & DB files
 qdrant_storage/
 *.pkl
 *.db
 *.sqlite
+
+# Frontend
+node_modules/
+*.tsbuildinfo
 
 # Models & Large Checkpoints
 models/

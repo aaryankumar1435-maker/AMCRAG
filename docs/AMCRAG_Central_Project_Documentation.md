@@ -18,6 +18,19 @@
 > candidates, assess evidence quality, correct poor retrieval when
 > necessary, and generate an answer grounded in the selected evidence.
 
+> **Change to this plan, 1 January 2027: Qwen replaces ColPali**
+>
+> The sections below describe the original plan, which used ColPali for
+> visual page search. ColPali has been removed from the project. Images
+> are now read by RapidOCR and described by the Qwen vision model
+> (`qwen2.5vl:3b`), and the result is searched as text. When a question
+> is about a figure, Qwen looks at the figure itself.
+>
+> -   Where this document says ColPali, read it as the original plan.
+> -   Experiment 2 in section 6.7 (text-only vs text + ColPali) becomes
+>     words in images only vs words + Qwen.
+> -   The reasons and trade-offs are in `Architecture.md`, Decision 2.
+
 ------------------------------------------------------------------------
 
 ## 1. Project at a Glance

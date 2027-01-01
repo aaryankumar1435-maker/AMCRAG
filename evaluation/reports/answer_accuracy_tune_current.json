@@ -1,0 +1,708 @@
+{
+ "label": "current",
+ "split": "tune",
+ "model": "llama3.2:latest",
+ "questions": 50,
+ "accuracy_percent": 78.0,
+ "answerable_percent": 94.3,
+ "unanswerable_percent": 40.0,
+ "evidence_found_percent": 91.4,
+ "median_seconds": 1.07,
+ "results": [
+  {
+   "id": "5729e38daf94a219006aa6a0",
+   "document": "Economic inequality",
+   "question": "How much support does evidence provide for the view that labor-market flexibility improves labor-market outcomes?",
+   "reference": [
+    "little",
+    "little support"
+   ],
+   "answer": "The available evidence provides little support for the view that labor-market flexibility improves labor-market outcomes [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 1,
+   "seconds": 5.81
+  },
+  {
+   "id": "5727ee372ca10214002d99ef",
+   "document": "Economic inequality",
+   "question": "What type of motivators are achievement and self determination considered?",
+   "reference": [
+    "\"pull\"",
+    "pull"
+   ],
+   "answer": "Achievement-oriented motivations, such as vocation, are considered \"pull\" motivators, whereas self-determination is considered a \"push\" motivator [2].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 6,
+   "seconds": 6.52
+  },
+  {
+   "id": "5727e6cbff5b5019007d97ee",
+   "document": "Economic inequality",
+   "question": "What percentage of global assets does the richest 1% of people have?",
+   "reference": [
+    "40",
+    "40%"
+   ],
+   "answer": "The richest 1% of people own 40% of global assets [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 3,
+   "seconds": 1.14
+  },
+  {
+   "id": "5729f3883f37b319004785f4",
+   "document": "Economic inequality",
+   "question": "What does Kuznets' curve predict about income inequality given time?",
+   "reference": [
+    "decrease",
+    "eventually decrease"
+   ],
+   "answer": "Kuznets' curve predicts that income inequality will eventually decrease given time [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 2,
+   "seconds": 0.78
+  },
+  {
+   "id": "5727e9523acd2414000def96",
+   "document": "Economic inequality",
+   "question": "What is income inequality attributed to?",
+   "reference": [
+    "differences in value added by different classifications of workers",
+    "differences in value added by labor, capital and land"
+   ],
+   "answer": "Income inequality is attributed to differences in value added by labor, capital, and land [2]. It is also a reflection of the productivity gap between highly-paid professions and lower-paid professions [2]. The trend of capitalist firms substituting capital equipment for labor inputs under competitive pressure to reduce costs and maximize profits also contributes to income inequality [2]. Variation in individuals' access to education, especially in areas with high demand for workers, creates high wages for those with this education [3]. Additionally, stages of development, with countries acquiring more capital leading to increased inequality [4]. International trade has been shown to increase income inequality, with empirical evidence supporting the predictions of the Stolper-Samuelson theorem [5]. Technological innovation and automation have also led to the replacement of low-skilled jobs with machine labor, contributing to income inequality [6].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": false,
+   "sources": 6,
+   "seconds": 2.92
+  },
+  {
+   "id": "5729d51d3f37b31900478593",
+   "document": "Economic inequality",
+   "question": "In a market economy, what is inequality a reflection of?",
+   "reference": [
+    "productivity gap",
+    "productivity gap between highly-paid professions and lower-paid professions"
+   ],
+   "answer": "Inequality in a market economy is a reflection of the productivity gap between highly-paid professions and lower-paid professions [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": false,
+   "sources": 6,
+   "seconds": 3.19
+  },
+  {
+   "id": "5729e02f1d0469140077963a",
+   "document": "Economic inequality",
+   "question": "What will have a direct impact of inequality in a system that uses a progressive tax?",
+   "reference": [
+    "level of the top tax rate",
+    "top tax rate"
+   ],
+   "answer": "The level of the top tax rate will often have a direct impact on the level of inequality within a society [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 2,
+   "seconds": 1.08
+  },
+  {
+   "id": "5ad243a7d7d075001a428a08",
+   "document": "Economic inequality",
+   "question": "What impacts distribution of wealth when not evaluating labor?",
+   "reference": [],
+   "answer": "International trade has a minor impact on the distribution of wealth when not evaluating labor [1]. \n\nInherited wealth may help explain why many Americans who have become rich may have had a \"substantial head start\" [5]. \n\nCapitalist firms increasingly substitute capital equipment for labor inputs (workers) under competitive pressure to reduce costs and maximize profits, which can lead to increased wealth concentration [6].",
+   "correct": false,
+   "declined": false,
+   "evidence_found": null,
+   "sources": 6,
+   "seconds": 1.83
+  },
+  {
+   "id": "5ad24e50d7d075001a428c3c",
+   "document": "Economic inequality",
+   "question": "Under which policy are labor unions discouraged?",
+   "reference": [],
+   "answer": "Trade liberalization [4].",
+   "correct": false,
+   "declined": false,
+   "evidence_found": null,
+   "sources": 6,
+   "seconds": 1.81
+  },
+  {
+   "id": "5ad242e5d7d075001a4289a5",
+   "document": "Economic inequality",
+   "question": "According to Oxfam, the 58 richest people have wealth equal to how many average people?",
+   "reference": [],
+   "answer": "I couldn't find any information about the 58 richest people in the sources.",
+   "correct": true,
+   "declined": true,
+   "evidence_found": null,
+   "sources": 4,
+   "seconds": 0.77
+  },
+  {
+   "id": "56de17f9cffd8e1900b4b5e3",
+   "document": "Normans",
+   "question": "Who was the hostage?",
+   "reference": [
+    "Duncan"
+   ],
+   "answer": "Duncan [3].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 6,
+   "seconds": 0.79
+  },
+  {
+   "id": "56de16ca4396321400ee25c7",
+   "document": "Normans",
+   "question": "When was the Battle of Hastings?",
+   "reference": [
+    "1066",
+    "In 1066"
+   ],
+   "answer": "The Battle of Hastings took place in 1066 [2].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 4,
+   "seconds": 0.92
+  },
+  {
+   "id": "56de1563cffd8e1900b4b5c2",
+   "document": "Normans",
+   "question": "When did the Normans attack Dyrrachium?",
+   "reference": [
+    "1185",
+    "in 1185"
+   ],
+   "answer": "The Normans attacked Dyrrachium in February 1082 [2].",
+   "correct": false,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 3,
+   "seconds": 0.94
+  },
+  {
+   "id": "56de17f9cffd8e1900b4b5e2",
+   "document": "Normans",
+   "question": "When was Scotland invaded by William?",
+   "reference": [
+    "1072"
+   ],
+   "answer": "William invaded Scotland in 1072 [2].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 6,
+   "seconds": 0.98
+  },
+  {
+   "id": "56de0ffd4396321400ee258f",
+   "document": "Normans",
+   "question": "Who ruined Roussel de Bailleul's plans for an independent state?",
+   "reference": [
+    "Alexius Komnenos"
+   ],
+   "answer": "Alexius Komnenos stopped Roussel de Bailleul's plans for an independent state [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 6,
+   "seconds": 1.23
+  },
+  {
+   "id": "56dde1d966d3e219004dad8d",
+   "document": "Normans",
+   "question": "Who upon arriving gave the original viking settlers a common identity?",
+   "reference": [
+    "Rollo"
+   ],
+   "answer": "Rollo [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 3,
+   "seconds": 1.04
+  },
+  {
+   "id": "56de148dcffd8e1900b4b5bc",
+   "document": "Normans",
+   "question": "What was the name of the count of Apulia",
+   "reference": [
+    "Robert Guiscard"
+   ],
+   "answer": "Robert Guiscard was the count of Apulia [4].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 6,
+   "seconds": 0.86
+  },
+  {
+   "id": "5ad3e96b604f3c001a3ff68a",
+   "document": "Normans",
+   "question": "Who did the Turks take up service with?",
+   "reference": [],
+   "answer": "The Normans took up service with the Armenian state further south in Cilicia and the Taurus Mountains [1].",
+   "correct": false,
+   "declined": false,
+   "evidence_found": null,
+   "sources": 6,
+   "seconds": 1.27
+  },
+  {
+   "id": "5ad3ee2d604f3c001a3ff7e3",
+   "document": "Normans",
+   "question": "Who was Bohemond's son?",
+   "reference": [],
+   "answer": "There is no information about Bohemond's son in the provided sources.",
+   "correct": true,
+   "declined": true,
+   "evidence_found": null,
+   "sources": 6,
+   "seconds": 1.34
+  },
+  {
+   "id": "5ad3f028604f3c001a3ff823",
+   "document": "Normans",
+   "question": "Who attacked Dyrrachium in the 11th century?",
+   "reference": [],
+   "answer": "The Normans attacked Dyrrachium in the 11th century [2][3][4].",
+   "correct": false,
+   "declined": false,
+   "evidence_found": null,
+   "sources": 5,
+   "seconds": 1.19
+  },
+  {
+   "id": "570d30fdfed7b91900d45ce6",
+   "document": "Victoria (Australia)",
+   "question": "What is Victoria's highest monthly temperature?",
+   "reference": [
+    "48.8 °C",
+    "48.8 °C (119.8 °F)"
+   ],
+   "answer": "Victoria's highest maximum temperature since World War II, of 48.8 °C (119.8 °F) was recorded in Hopetoun on 7 February 2009 [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 3,
+   "seconds": 1.31
+  },
+  {
+   "id": "570d47b8b3d812140066d62d",
+   "document": "Victoria (Australia)",
+   "question": "What is the gauge of the Victorian rail lines?",
+   "reference": [
+    "1,600 mm",
+    "1,600 mm (5 ft 3 in) broad gauge"
+   ],
+   "answer": "The Victorian rail lines mainly use the 1,600 mm (5 ft 3 in) broad gauge [1]. However, some lines, such as the interstate trunk routes and a number of branch lines in the west of the state, have been converted to 1,435 mm (4 ft 8 1/2 in) standard gauge [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 3,
+   "seconds": 1.85
+  },
+  {
+   "id": "570d391fb3d812140066d575",
+   "document": "Victoria (Australia)",
+   "question": "Where is the coldest section of Victoria?",
+   "reference": [
+    "The Victorian Alps",
+    "Victorian Alps"
+   ],
+   "answer": "The coldest section of Victoria is the Victorian Alps in the northeast [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 6,
+   "seconds": 1.7
+  },
+  {
+   "id": "570d4329fed7b91900d45dd8",
+   "document": "Victoria (Australia)",
+   "question": "When was gold found near Ballarat?",
+   "reference": [
+    "1851",
+    "in 1851"
+   ],
+   "answer": "Gold was discovered near Ballarat in 1851 [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 4,
+   "seconds": 1.01
+  },
+  {
+   "id": "570d2556fed7b91900d45c4b",
+   "document": "Victoria (Australia)",
+   "question": "What were the conditions for miners in the gold fields in Victoria?",
+   "reference": [
+    "cramped and unsanitary"
+   ],
+   "answer": "The conditions on the gold fields were cramped and unsanitary [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 4,
+   "seconds": 0.92
+  },
+  {
+   "id": "570d4606b3d812140066d61b",
+   "document": "Victoria (Australia)",
+   "question": "What percentage of Australia's dairy cattle are found in Victoria?",
+   "reference": [
+    "60%"
+   ],
+   "answer": "60% of Australia's 3 million dairy cattle are found in Victoria [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 6,
+   "seconds": 1.06
+  },
+  {
+   "id": "570d2f5bfed7b91900d45cd2",
+   "document": "Victoria (Australia)",
+   "question": "What are the exceptions in the constitution  that require special considerations to amend?",
+   "reference": [
+    "\"entrenched\" provisions",
+    "certain \"entrenched\" provisions"
+   ],
+   "answer": "The exceptions in the Victorian Constitution that require special considerations to amend are those that require either an absolute majority in both houses, a three-fifths majority in both houses, or the approval of the Victorian people in a referendum, depending on the provision [1].",
+   "correct": false,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 4,
+   "seconds": 1.58
+  },
+  {
+   "id": "5a637f8768151a001a922319",
+   "document": "Victoria (Australia)",
+   "question": "How many representatives does each state have?",
+   "reference": [],
+   "answer": "There is no information in the sources about the number of representatives each state has.",
+   "correct": true,
+   "declined": true,
+   "evidence_found": null,
+   "sources": 3,
+   "seconds": 1.43
+  },
+  {
+   "id": "5a63981168151a001a9223b6",
+   "document": "Victoria (Australia)",
+   "question": "What entity is sponsored by V/Line in the Olympics?",
+   "reference": [],
+   "answer": "There is no information about V/Line sponsoring an entity in the Olympics in the provided sources.",
+   "correct": true,
+   "declined": true,
+   "evidence_found": null,
+   "sources": 6,
+   "seconds": 1.01
+  },
+  {
+   "id": "5a63969068151a001a9223ae",
+   "document": "Victoria (Australia)",
+   "question": "What is the lowest recorded wind chill in Victoria?",
+   "reference": [],
+   "answer": "There is no information about the lowest recorded wind chill in Victoria in the provided sources.",
+   "correct": true,
+   "declined": true,
+   "evidence_found": null,
+   "sources": 3,
+   "seconds": 1.01
+  },
+  {
+   "id": "5726431d271a42140099d7f8",
+   "document": "Ctenophora",
+   "question": "What event was blamed on the introduction of mnemiopsis into The Black Sea?",
+   "reference": [
+    "causing fish stocks to collapse"
+   ],
+   "answer": "The introduction of Mnemiopsis into the Black Sea is blamed for causing fish stocks to collapse [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": false,
+   "sources": 1,
+   "seconds": 0.85
+  },
+  {
+   "id": "5726431d271a42140099d7f7",
+   "document": "Ctenophora",
+   "question": "What ctenophore was accidentally introduced into The Black Sea?",
+   "reference": [
+    "Mnemiopsis"
+   ],
+   "answer": "Mnemiopsis [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 1,
+   "seconds": 0.55
+  },
+  {
+   "id": "572647d0708984140094c14c",
+   "document": "Ctenophora",
+   "question": "Ctenophores and cnidarians are classified as what?",
+   "reference": [
+    "ctenophores",
+    "diploblastic"
+   ],
+   "answer": "Ctenophores and cnidarians are traditionally classified as diploblastic [1], but some recent texts classify ctenophores as triploblastic [1]. However, the majority view based on molecular phylogenetics is that cnidarians and bilaterians are more closely related to each other than either is to ctenophores [5].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 6,
+   "seconds": 1.49
+  },
+  {
+   "id": "5726400589a1e219009ac5f1",
+   "document": "Ctenophora",
+   "question": "What do Cydippids use to capture their prey?",
+   "reference": [
+    "colloblasts",
+    "retractable tentacles fringed with tentilla"
+   ],
+   "answer": "Cydippids use colloblasts, which are specialized mushroom-shaped cells in the outer layer of the epidermis, to capture their prey [3]. These colloblasts are densely covered with microscopic structures that capture prey by sticking to it [3].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 6,
+   "seconds": 2.49
+  },
+  {
+   "id": "57265d86f1498d1400e8dd51",
+   "document": "Ctenophora",
+   "question": "What group has no feeding appendages?",
+   "reference": [
+    "Beroida",
+    "The Beroida"
+   ],
+   "answer": "The Beroida, also known as Nuda, have no feeding appendages [2].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 5,
+   "seconds": 1.69
+  },
+  {
+   "id": "57264e66dd62a815002e811d",
+   "document": "Ctenophora",
+   "question": "What does the ciliary rosettes do to decease bulk and increase density?",
+   "reference": [
+    "pump",
+    "pump water out of the mesoglea"
+   ],
+   "answer": "The ciliary rosettes pump water out of the mesoglea to reduce its volume and increase its density [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 1,
+   "seconds": 1.07
+  },
+  {
+   "id": "57265746dd62a815002e821a",
+   "document": "Ctenophora",
+   "question": "Cydippid are typically what shape?",
+   "reference": [
+    "egg-shaped",
+    "more or less rounded"
+   ],
+   "answer": "Cydippid ctenophores have bodies that are more or less rounded, sometimes nearly spherical and other times more cylindrical or egg-shaped [2].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 4,
+   "seconds": 1.16
+  },
+  {
+   "id": "5a83894de60761001a2eb78a",
+   "document": "Ctenophora",
+   "question": "What do ephithelial cells fill most of in the Nuda?",
+   "reference": [],
+   "answer": "The body of the Nuda [1].",
+   "correct": false,
+   "declined": false,
+   "evidence_found": null,
+   "sources": 6,
+   "seconds": 1.17
+  },
+  {
+   "id": "5a837549e60761001a2eb73c",
+   "document": "Ctenophora",
+   "question": "What does the domed head of the tentilla have?",
+   "reference": [],
+   "answer": "The domed head of the tentilla has vesicles (chambers) that contain adhesive [1].",
+   "correct": false,
+   "declined": false,
+   "evidence_found": null,
+   "sources": 1,
+   "seconds": 0.99
+  },
+  {
+   "id": "5a8359c1e60761001a2eb5f7",
+   "document": "Ctenophora",
+   "question": "What kind of animals are cilia considered?",
+   "reference": [],
+   "answer": "Cilia are considered \"hairs\" [3].",
+   "correct": false,
+   "declined": false,
+   "evidence_found": null,
+   "sources": 6,
+   "seconds": 0.97
+  },
+  {
+   "id": "57092322efce8f15003a7db3",
+   "document": "Sky (United Kingdom)",
+   "question": "What is the name of the holding company for BSkyB?",
+   "reference": [
+    "British Sky Broadcasting Group plc",
+    "Sky plc"
+   ],
+   "answer": "The holding company for BSkyB is British Sky Broadcasting Group plc [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 1,
+   "seconds": 0.86
+  },
+  {
+   "id": "57097141200fba1400367ffb",
+   "document": "Sky (United Kingdom)",
+   "question": "What did Virgin Media concentrate on instead of offering linear channels?",
+   "reference": [
+    "(HDTV)",
+    "Video On Demand",
+    "Video On Demand service"
+   ],
+   "answer": "Virgin Media concentrated on its Video On Demand service to carry a modest selection of HD content [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 2,
+   "seconds": 0.74
+  },
+  {
+   "id": "57096505ed30961900e84086",
+   "document": "Sky (United Kingdom)",
+   "question": "When are the new Sky Q products going to be available?",
+   "reference": [
+    "2016",
+    "in 2016"
+   ],
+   "answer": "The new Sky Q products are going to be available in 2016 [2].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 4,
+   "seconds": 0.87
+  },
+  {
+   "id": "57096505ed30961900e84085",
+   "document": "Sky (United Kingdom)",
+   "question": "When is Sky going to introduce UHD broadcasts?",
+   "reference": [
+    "2016",
+    "later in 2016"
+   ],
+   "answer": "The Sky Q Silver set top box is capable of receiving and displaying UHD broadcasts, which Sky will introduce later in 2016 [2].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 3,
+   "seconds": 1.09
+  },
+  {
+   "id": "5709686c200fba1400367f78",
+   "document": "Sky (United Kingdom)",
+   "question": "How many people were registered to receive the HD service prior to launch?",
+   "reference": [
+    "40,000"
+   ],
+   "answer": "40,000 people had registered to receive the HD service prior to launch [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 2,
+   "seconds": 1.02
+  },
+  {
+   "id": "570967c4ed30961900e840bb",
+   "document": "Sky (United Kingdom)",
+   "question": "What satellite was used when Sky digital was launched?",
+   "reference": [
+    "Astra 2A",
+    "the Astra 2A"
+   ],
+   "answer": "The Astra 2A satellite was used when Sky digital was launched [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 2,
+   "seconds": 0.81
+  },
+  {
+   "id": "57094b4f9928a814004714f8",
+   "document": "Sky (United Kingdom)",
+   "question": "How many BSkyB channels were available to customers prior to October 2005?",
+   "reference": [
+    "three"
+   ],
+   "answer": "Three BSkyB channels were available on the Freeview platform prior to October 2005: Sky News, Sky Three, and Sky Sports News [1].",
+   "correct": true,
+   "declined": false,
+   "evidence_found": true,
+   "sources": 2,
+   "seconds": 1.01
+  },
+  {
+   "id": "5a2c382dbfd06b001a5aea73",
+   "document": "Sky (United Kingdom)",
+   "question": "What channel never used looping video streams?",
+   "reference": [],
+   "answer": "I couldn't find any information in the sources that states which channel never used looping video streams.",
+   "correct": true,
+   "declined": true,
+   "evidence_found": null,
+   "sources": 1,
+   "seconds": 0.96
+  },
+  {
+   "id": "5a2c0a5abfd06b001a5ae995",
+   "document": "Sky (United Kingdom)",
+   "question": "Who never saw highlights of most of the matches?",
+   "reference": [],
+   "answer": "ITV were the current rights holders, and fought hard to retain the new rights [1].",
+   "correct": false,
+   "declined": false,
+   "evidence_found": null,
+   "sources": 5,
+   "seconds": 0.93
+  },
+  {
+   "id": "5a2c36c4bfd06b001a5aea6a",
+   "document": "Sky (United Kingdom)",
+   "question": "What service is a VideoGuard UK equipped receiver never able to decrypt?",
+   "reference": [],
+   "answer": "The service that a VideoGuard UK equipped receiver is never able to decrypt is pay-per-view services [1].",
+   "correct": false,
+   "declined": false,
+   "evidence_found": null,
+   "sources": 2,
+   "seconds": 1.09
+  }
+ ]
+}

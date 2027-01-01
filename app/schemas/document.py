@@ -16,7 +16,7 @@ class ExtractionMethod(str, Enum):
 
 
 class PageRenderInfo(BaseModel):
-    """Information regarding a rendered page image for downstream ColPali module."""
+    """Information regarding a rendered page image."""
 
     page_number: int = Field(..., description="1-indexed page number")
     image_path: str = Field(..., description="Relative or absolute path to the rendered PNG image")
@@ -49,6 +49,7 @@ class PageExtraction(BaseModel):
     has_images: bool = Field(default=False, description="Whether the page contains embedded raster images")
     is_empty: bool = Field(default=False, description="Whether no text was extracted from this page")
     ocr_needed: bool = Field(default=False, description="Whether page likely requires OCR (scanned image page)")
+    from_image: bool = Field(default=False, description="Whether the text was recognized from a scan of the page")
     headings: List[str] = Field(default_factory=list, description="Section headings detected on this page")
     tables: List[ExtractedTable] = Field(default_factory=list, description="Tables identified on this page")
 

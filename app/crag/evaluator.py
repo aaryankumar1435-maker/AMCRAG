@@ -7,6 +7,7 @@ from abc import ABC, abstractmethod
 import logging
 import os
 import re
+import threading
 from typing import Sequence
 
 from app.schemas.crag import CandidateEvaluation
@@ -78,6 +79,69 @@ class HeuristicCRAGEvaluator(BaseCRAGEvaluator):
         )
 
 
+class CrossEncoderCRAGEvaluator(BaseCRAGEvaluator):
+    """Scores each passage by reading it together with the question.
+
+    Falls back to HeuristicCRAGEvaluator if the model can't be loaded, for example when it
+    has not been downloaded yet and there is no internet connection.
+    """
+
+    def __init__(self, model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2", device: str | None = None):
+        self.model_name = model_name
+        self.device = device
+        self._model = None
+        self._load_failed = False
+        self._lock = threading.Lock()
+        self._fallback = HeuristicCRAGEvaluator()
+
+    def load_model(self) -> bool:
+        """Load the model once. Returns False if it is unavailable."""
+        with self._lock:
+            if self._model is None and not self._load_failed:
+                try:
+                    import torch
+                    from sentence_transformers import CrossEncoder
+
+                    self._model = CrossEncoder(
+                        self.model_name, device=self.device, max_length=512, activation_fn=torch.nn.Sigmoid()
+                    )
+                except Exception:
+                    logger.exception("Could not load the reranker %s. Using word overlap instead.", self.model_name)
+                    self._load_failed = True
+            return self._model is not None
+
+    def evaluate_candidate(self, query: str, candidate: RetrievalCandidate) -> CandidateEvaluation:
+        return self.evaluate_batch(query, [candidate])[0]
+
+    def evaluate_batch(
+        self, query: str, candidates: Sequence[RetrievalCandidate]
+    ) -> list[CandidateEvaluation]:
+        if not candidates:
+            return []
+        if not self.load_model():
+            return self._fallback.evaluate_batch(query, candidates)
+        pairs = [(query, c.get_evaluable_content()) for c in candidates]
+        scores = self._model.predict(pairs, batch_size=16, show_progress_bar=False)
+        return [
+            CandidateEvaluation(
+                candidate_id=candidate.candidate_id,
+                relevance_score=round(float(score), 4),
+                is_relevant=float(score) >= 0.5,
+                notes=f"Cross-encoder relevance {float(score):.4f}",
+            )
+            for candidate, score in zip(candidates, scores)
+        ]
+
+
+def _regression_to_relevance(raw: float) -> float:
+    """Turn the checkpoint's score, from -1 (irrelevant) to +1 (relevant), into 0 to 1.
+
+    The scale is fixed on purpose. Scaling each batch to its own highest score would always
+    make the best passage look relevant, and CRAG would never search again or decline.
+    """
+    return round(max(0.0, min(1.0, (raw + 1.0) / 2.0)), 4)
+
+
 class T5CRAGEvaluator(BaseCRAGEvaluator):
     """Fine-tuned T5-Large CRAG Evaluator.
 
@@ -105,7 +169,9 @@ class T5CRAGEvaluator(BaseCRAGEvaluator):
         self.tokenizer = None
         self.model = None
         self._is_loaded = False
+        self._load_failed = False
         self._is_seq2seq = False
+        self._lock = threading.Lock()  # Questions are answered on several threads
 
     @property
     def device(self) -> str:
@@ -172,11 +238,14 @@ class T5CRAGEvaluator(BaseCRAGEvaluator):
         if not candidates:
             return []
 
-        if not self._is_loaded:
-            try:
-                self.load_model()
-            except Exception:
-                pass
+        with self._lock:
+            # A failed load is not repeated: trying again takes seconds for every question.
+            if not self._is_loaded and not self._load_failed:
+                try:
+                    self.load_model()
+                except Exception as exc:
+                    logger.warning("The T5 evaluator can't be used: %s", exc)
+                self._load_failed = not self._is_loaded
 
         # If model failed to load and fallback is enabled, use heuristic
         if not self._is_loaded:
@@ -199,7 +268,7 @@ class T5CRAGEvaluator(BaseCRAGEvaluator):
                 return_tensors="pt",
             ).to(self.device)
 
-            with torch.no_grad():
+            with self._lock, torch.inference_mode():
                 outputs = self.model(**inputs)
                 if hasattr(outputs, "logits"):
                     logits = outputs.logits
@@ -207,44 +276,10 @@ class T5CRAGEvaluator(BaseCRAGEvaluator):
                         getattr(self.model.config, "problem_type", None) == "regression"
                         or getattr(self.model.config, "num_labels", None) == 1
                     )
-                    if logits.dim() == 2:
-                        if logits.shape[1] == 1 or is_regression:
-                            raw = logits.squeeze(-1)
-                            raw_list = raw.cpu().tolist() if hasattr(raw, "cpu") else [float(raw)]
-                            if not isinstance(raw_list, list):
-                                raw_list = [raw_list]
-                            # Adaptive calibration for compressed regression heads:
-                            # If scores are compressed in a narrow window (e.g. [-1.05, -0.95]),
-                            # scale relative to the batch spread across [0.15, 0.90]
-                            min_s, max_s = min(raw_list), max(raw_list)
-                            if len(raw_list) > 1 and (max_s - min_s) > 1e-4:
-                                scores = [
-                                    round(0.15 + 0.75 * ((s - min_s) / (max_s - min_s)), 4)
-                                    for s in raw_list
-                                ]
-                            else:
-                                scores = [
-                                    round(max(0.0, min(1.0, (s + 1.0) / 2.0)), 4)
-                                    for s in raw_list
-                                ]
-                        else:
-                            probs = torch.softmax(logits, dim=-1)[:, 1]
-                            scores = probs.cpu().tolist()
-                    elif logits.dim() == 1:
-                        raw_list = logits.cpu().tolist() if hasattr(logits, "cpu") else [float(logits)]
-                        if not isinstance(raw_list, list):
-                            raw_list = [raw_list]
-                        min_s, max_s = min(raw_list), max(raw_list)
-                        if len(raw_list) > 1 and (max_s - min_s) > 1e-4:
-                            scores = [
-                                round(0.15 + 0.75 * ((s - min_s) / (max_s - min_s)), 4)
-                                for s in raw_list
-                            ]
-                        else:
-                            scores = [
-                                round(max(0.0, min(1.0, (s + 1.0) / 2.0)), 4)
-                                for s in raw_list
-                            ]
+                    if logits.dim() == 1 or (logits.dim() == 2 and (logits.shape[1] == 1 or is_regression)):
+                        scores = [_regression_to_relevance(raw) for raw in logits.reshape(-1).float().cpu().tolist()]
+                    elif logits.dim() == 2:
+                        scores = torch.softmax(logits, dim=-1)[:, 1].cpu().tolist()
                     elif logits.dim() == 3:
                         # Seq2Seq first token logits fallback
                         first_token_logits = logits[:, 0, :]

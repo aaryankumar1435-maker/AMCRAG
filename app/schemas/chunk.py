@@ -181,7 +181,6 @@ class ProcessedDocumentOutput(BaseModel):
 
     This contract is consumed by:
     - Person 2 (Dense & Sparse Indexing: Qdrant, BM25 via Plug 1)
-    - Person 3 (ColPali Visual Indexing using rendered_pages)
     - Person 4 (Adaptive Retrieval, Evaluation, and Citation Generation)
     - Person 5 (FastAPI Orchestrator)
     """
@@ -198,7 +197,7 @@ class ProcessedDocumentOutput(BaseModel):
     extraction_method: str = Field(..., description="Method used: docling, pymupdf, or pymupdf_fallback")
     rendered_pages: List[PageRenderInfo] = Field(
         default_factory=list,
-        description="Rendered page image paths and resolutions for downstream ColPali visual indexing",
+        description="Rendered page image paths and resolutions",
     )
     chunks: List[DocumentChunk] = Field(
         default_factory=list,

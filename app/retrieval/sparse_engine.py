@@ -57,7 +57,7 @@ class BM25SparseEngine:
     ) -> List[ScoredCandidate]:
         """
         Queries BM25 index and returns top_k scored candidates.
-        Optionally filters candidates by metadata or chunk attributes.
+        Optionally filters candidates by metadata or chunk attributes. A list allows any of its values.
         """
         if not self.bm25 or not self.corpus_chunks:
             return []
@@ -91,7 +91,7 @@ class BM25SparseEngine:
                     val = getattr(chunk, fk, None)
                     if val is None and isinstance(chunk.metadata, dict):
                         val = chunk.metadata.get(fk)
-                    if val != fv:
+                    if (val not in fv) if isinstance(fv, list) else (val != fv):
                         match = False
                         break
                 if not match:

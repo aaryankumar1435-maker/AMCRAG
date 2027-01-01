@@ -1,0 +1,330 @@
+{
+ "mode": "words",
+ "questions": 40,
+ "charts": 22,
+ "correct": 7,
+ "declined": 8,
+ "warnings": [],
+ "results": [
+  {
+   "chart": "chart_ee449f8382.png",
+   "question": "What's the difference between Red 1 and Red 2 in 2012-13?",
+   "answer": "1.6",
+   "reply": "The difference between Red 1 and Red 2 in 2012-13 is 1 [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_2fd35dfd87.png",
+   "question": "what is men's percentage in 2015?",
+   "answer": "4.4",
+   "reply": "The men's percentage in 2015 is 5.1% [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_2fd35dfd87.png",
+   "question": "What is the average of women's percentage in the last 3 years?",
+   "answer": "4.2",
+   "reply": "The average percentage for women in the last 3 years is not explicitly stated in the provided sources.",
+   "correct": false,
+   "declined": true
+  },
+  {
+   "chart": "chart_fa7646d8b6.png",
+   "question": "What countries data shown in green color?",
+   "answer": "Hungary",
+   "reply": "The data shown in green color is from Germany [2] and Poland [2].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_fa7646d8b6.png",
+   "question": "Add the last three months data in 2018 for Germany?",
+   "answer": "1.19",
+   "reply": "The data for Germany in the last three months of 2018 is as follows: \nJan'18 6 [2]\nFeb'18 7 [2]\nMar'18 8 [2]",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_338f687ab5.png",
+   "question": "Which marital group is the highest?",
+   "answer": "Married",
+   "reply": "The marital group with the highest number of residents is \"Married\" [1].",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_338f687ab5.png",
+   "question": "What is the sum of woman widowed and divorced or separated?",
+   "answer": "306",
+   "reply": "The sum of woman widowed and divorced or separated is 38 + 63 = 101 [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_b284f257ea.png",
+   "question": "What is 2020 data in united states?",
+   "answer": "7000",
+   "reply": "The total number of employees in the United States in 2020 is 40,000 [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_b284f257ea.png",
+   "question": "What is the average of united states data?",
+   "answer": "7760",
+   "reply": "The average number of employees in the United States is 38,000 [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_88d461d85a.png",
+   "question": "Can you identified the blue line chart data belongs to what?",
+   "answer": "Female",
+   "reply": "I couldn't find anything in your documents that answers this. Try different wording, or add a document that covers it.",
+   "correct": false,
+   "declined": true
+  },
+  {
+   "chart": "chart_8a2329aaaf.png",
+   "question": "What is the mode of the navy blue bars?",
+   "answer": "0.1",
+   "reply": "There is no information about navy blue bars in the provided sources.",
+   "correct": false,
+   "declined": true
+  },
+  {
+   "chart": "chart_8a2329aaaf.png",
+   "question": "The average of bulimia nervosa of both genders minus the average of anorexia nervosa yields what?",
+   "answer": "0.05",
+   "reply": "The average percentage of adults with bulimia nervosa is 0.1% [1], and the average percentage of adults with anorexia nervosa is 0.075% [1]. \n\nThe difference between the two is 0.025% [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_b59b014e85.png",
+   "question": "Which country has the highest share?",
+   "answer": "France",
+   "reply": "Britain has the highest share [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_b59b014e85.png",
+   "question": "Which country has the least value in don't know/refused?",
+   "answer": "France",
+   "reply": "The country with the least value in \"don't know/refused\" is Germany [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_f24de8d2a6.png",
+   "question": "Is any of the bar less than 10%?",
+   "answer": "No",
+   "reply": "Yes, the 11% and 15% bars are less than 10% [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_f24de8d2a6.png",
+   "question": "Which is smaller, the average of they are downplaying the situation or that of In this context, the appropriate behavior, of both genders?",
+   "answer": "They are downplaying the situation",
+   "reply": "The average of \"They are downplaying the situation\" is 11% [1], and the average of \"In this context, the appropriate behavior\" is 48% [1]. The average of \"They are downplaying the situation\" (11%) is smaller than the average of \"In this context, the appropriate behavior\" (48%).",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_e121e2e897.png",
+   "question": "What color changed the most in Google advertising metrics for medical advertisers as a result of coronavirus pandemic in the United States as of March 2020?",
+   "answer": "Navy blue",
+   "reply": "The color that changed the most in Google advertising metrics for medical advertisers as a result of the coronavirus pandemic in the United States as of March 2020 was 47% [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_e121e2e897.png",
+   "question": "What is the sum of the percentages of Medical supplies and Pharmaceuticals in U.S?",
+   "answer": "110",
+   "reply": "The sum of the percentages of Medical supplies and Pharmaceuticals in the U.S. is 60% + 50% = 110% [1].",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_f9085450bd.png",
+   "question": "When was Taliban widely regarded as becoming more powerful?",
+   "answer": "November 2007",
+   "reply": "I couldn't find anything in your documents that answers this. Try different wording, or add a document that covers it.",
+   "correct": false,
+   "declined": true
+  },
+  {
+   "chart": "chart_f9085450bd.png",
+   "question": "Compared to Nov. 2017, the light blue bar in Dec 2010 has decreased by how many percentage?",
+   "answer": "11",
+   "reply": "The light blue bar in Dec 2010 has decreased by 4 percentage points compared to Nov. 2017 [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_ec50eaa7fa.png",
+   "question": "What's the total add up value of largest and smallest bar?",
+   "answer": "252.65",
+   "reply": "The total number of plastic particles floating at the ocean surface within each of the world's ocean or marine basins is 5.25 trillion [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_07b58809c1.png",
+   "question": "How many colors are used in the Graph?",
+   "answer": "1",
+   "reply": "There are 4 colors used in the graph [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_07b58809c1.png",
+   "question": "What is the sum of  bars with same value?",
+   "answer": "1.6",
+   "reply": "The sum of the bars with the same value is 12.7 + 4 + 2.8 + 0.8 + 0.8 = 20.1 [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_a599f7369d.png",
+   "question": "What is Indonesia's share of primary energy from fossil fuels?",
+   "answer": "96.4",
+   "reply": "Indonesia's share of primary energy from fossil fuels is 96.4% [1].",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_a599f7369d.png",
+   "question": "Is the average percentage share of primary energy from fossil fuels of all three countries more than 90%?",
+   "answer": "Yes",
+   "reply": "No, the average percentage share of primary energy from fossil fuels of all three countries is not more than 90%. Algeria has 99.67% [1], Indonesia has 96.4% [1], and Portugal has 87.63% [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_bc2d4c3ce7.png",
+   "question": "What is the color of highest bar in the graph?",
+   "answer": "Teal Blue",
+   "reply": "The highest bar in the graph is yellow [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_bc2d4c3ce7.png",
+   "question": "What is the sum value of Somalia and Togo?",
+   "answer": "38",
+   "reply": "The sum value of Somalia and Togo is not provided in the sources.",
+   "correct": false,
+   "declined": true
+  },
+  {
+   "chart": "chart_7c03e84879.png",
+   "question": "What is the name of longest bar?",
+   "answer": "Mexico",
+   "reply": "I couldn't find anything in your documents that answers this. Try different wording, or add a document that covers it.",
+   "correct": false,
+   "declined": true
+  },
+  {
+   "chart": "chart_7c03e84879.png",
+   "question": "What is the average of all three bars?",
+   "answer": "1.346",
+   "reply": "I couldn't find anything in your documents that answers this. Try different wording, or add a document that covers it.",
+   "correct": false,
+   "declined": true
+  },
+  {
+   "chart": "chart_3f36366405.png",
+   "question": "What is the value of Cattle bar?",
+   "answer": "40.7",
+   "reply": "The share of tropical deforestation from cattle is 40.7% [1].",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_29be3da3e7.png",
+   "question": "What's the value of wholesale Price Index in FY 2019?",
+   "answer": "123.3",
+   "reply": "The wholesale Price Index in FY 2019 is 106.7 [8].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_29be3da3e7.png",
+   "question": "In how many years, the value of wholesale Price Index exceeds 120?",
+   "answer": "2",
+   "reply": "The value of wholesale Price Index exceeds 120 in 2 years [1].",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_2fa55ded3d.png",
+   "question": "How many years does the graph show a declining rate?",
+   "answer": "3",
+   "reply": "The graph shows a declining rate for the share of internet met users from 2000 to 2002 [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_2fa55ded3d.png",
+   "question": "What is the sum of 2002, 2003 and 2004?",
+   "answer": "70.4",
+   "reply": "The sum of 2002, 2003 and 2004 is 6054 [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_651a5236b0.png",
+   "question": "Other than U.S, the chart represents which state?",
+   "answer": "Canada",
+   "reply": "The chart represents the United States [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_651a5236b0.png",
+   "question": "What is the difference between the two modes?",
+   "answer": "3",
+   "reply": "I don't have information on the difference between the two modes. The sources only provide data on regional percentages [1].",
+   "correct": false,
+   "declined": true
+  },
+  {
+   "chart": "chart_cd241264b0.png",
+   "question": "How many people say 'I was the victim'?",
+   "answer": "1",
+   "reply": "1 person [1].",
+   "correct": true,
+   "declined": false
+  },
+  {
+   "chart": "chart_cd241264b0.png",
+   "question": "What is the difference between No and yes?",
+   "answer": "52",
+   "reply": "The \"Yes\" option is the opposite of the \"No\" option [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_b32824eb7a.png",
+   "question": "What is the mode?",
+   "answer": "3",
+   "reply": "The mode is 15% [1].",
+   "correct": false,
+   "declined": false
+  },
+  {
+   "chart": "chart_b32824eb7a.png",
+   "question": "What is the difference between the highest value and mode?",
+   "answer": "13",
+   "reply": "The highest value is 17.5% [1], and the mode is 3% [1].",
+   "correct": false,
+   "declined": false
+  }
+ ]
+}

@@ -86,7 +86,7 @@ class HybridTextRetriever:
             dense_top_k: Number of raw dense candidates to fetch
             sparse_top_k: Number of raw BM25 candidates to fetch
             final_top_k: Deprecated alias for top_k (for backward compatibility)
-            visual_candidates: Optional ColPali visual candidates from Person 3
+            visual_candidates: Optional visual candidates
         """
         effective_top_k = final_top_k if final_top_k is not None else top_k
 
